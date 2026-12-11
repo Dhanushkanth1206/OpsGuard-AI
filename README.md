@@ -2,7 +2,6 @@
 
 OpsGuard AI is a Streamlit prototype that extracts structured information from a **Purchase Order (PO)**, **Goods Receipt Note (GRN)** and **supplier Invoice**, then runs deterministic Python checks to identify mismatches. A Groq-hosted language model (Qwen by default) extracts document fields and explains exceptions in plain English.
 
-> **Important:** This is a decision-support prototype, not an accounts-payable approval or payment system. Always verify extracted values against the original PDFs and have a human review exceptions.
 
 ## Demo screenshots
 
