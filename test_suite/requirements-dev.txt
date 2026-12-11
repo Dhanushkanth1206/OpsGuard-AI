@@ -1,0 +1,1 @@
+reportlab>=4.0.0   # only needed to regenerate the test PDFs

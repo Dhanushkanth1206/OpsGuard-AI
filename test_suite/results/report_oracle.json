@@ -1,0 +1,192 @@
+[
+  {
+    "id": "TC01",
+    "title": "Perfect three-way match (2 lines, GST included)",
+    "truth": "MATCHED",
+    "truth_fails": [],
+    "limitation": null,
+    "field_scores": [],
+    "latency": [],
+    "ungrounded": [
+      0,
+      0
+    ],
+    "errors": [],
+    "system": "MATCHED",
+    "system_fails": []
+  },
+  {
+    "id": "TC02",
+    "title": "Invoice quantity exceeds goods received (short delivery)",
+    "truth": "EXCEPTION",
+    "truth_fails": [
+      "Quantity three-way check"
+    ],
+    "limitation": null,
+    "field_scores": [],
+    "latency": [],
+    "ungrounded": [
+      0,
+      0
+    ],
+    "errors": [],
+    "system": "EXCEPTION",
+    "system_fails": [
+      "Quantity three-way check"
+    ]
+  },
+  {
+    "id": "TC03",
+    "title": "Invoice unit price higher than PO price",
+    "truth": "EXCEPTION",
+    "truth_fails": [
+      "Unit price check",
+      "Invoice total vs PO total"
+    ],
+    "limitation": null,
+    "field_scores": [],
+    "latency": [],
+    "ungrounded": [
+      0,
+      0
+    ],
+    "errors": [],
+    "system": "EXCEPTION",
+    "system_fails": [
+      "Unit price check",
+      "Invoice total vs PO total"
+    ]
+  },
+  {
+    "id": "TC04",
+    "title": "Invoice quotes a different PO number (digit transposition)",
+    "truth": "EXCEPTION",
+    "truth_fails": [
+      "PO reference consistency"
+    ],
+    "limitation": null,
+    "field_scores": [],
+    "latency": [],
+    "ungrounded": [
+      0,
+      0
+    ],
+    "errors": [],
+    "system": "EXCEPTION",
+    "system_fails": [
+      "PO reference consistency"
+    ]
+  },
+  {
+    "id": "TC05",
+    "title": "Supplier legal-name variation (Pvt Ltd dropped)",
+    "truth": "MATCHED",
+    "truth_fails": [],
+    "limitation": "matching.py compares supplier names with exact equality, so it raises a FALSE exception. Needs fuzzy name matching (e.g. strip Pvt/Ltd, similarity >= 0.9).",
+    "field_scores": [],
+    "latency": [],
+    "ungrounded": [
+      0,
+      0
+    ],
+    "errors": [],
+    "system": "EXCEPTION",
+    "system_fails": [
+      "Supplier consistency"
+    ]
+  },
+  {
+    "id": "TC06",
+    "title": "PO in INR, invoice in USD",
+    "truth": "EXCEPTION",
+    "truth_fails": [
+      "Currency consistency",
+      "Unit price check"
+    ],
+    "limitation": "'Invoice total vs PO total' compares numbers across currencies (5,250 USD < 513,300 INR passes). Harmless here because other checks fail, but a gap.",
+    "field_scores": [],
+    "latency": [],
+    "ungrounded": [
+      0,
+      0
+    ],
+    "errors": [],
+    "system": "EXCEPTION",
+    "system_fails": [
+      "Unit price check",
+      "Currency consistency"
+    ]
+  },
+  {
+    "id": "TC07",
+    "title": "Invoice bills a different SKU (M12 instead of M10)",
+    "truth": "EXCEPTION",
+    "truth_fails": [
+      "Item code consistency"
+    ],
+    "limitation": null,
+    "field_scores": [],
+    "latency": [],
+    "ungrounded": [
+      0,
+      0
+    ],
+    "errors": [],
+    "system": "EXCEPTION",
+    "system_fails": [
+      "Item code consistency"
+    ]
+  },
+  {
+    "id": "TC08",
+    "title": "Partial delivery invoiced correctly (30 of 50)",
+    "truth": "MATCHED",
+    "truth_fails": [],
+    "limitation": null,
+    "field_scores": [],
+    "latency": [],
+    "ungrounded": [
+      0,
+      0
+    ],
+    "errors": [],
+    "system": "MATCHED",
+    "system_fails": []
+  },
+  {
+    "id": "TC09",
+    "title": "PO is pre-tax; invoice adds 18% GST",
+    "truth": "MATCHED",
+    "truth_fails": [],
+    "limitation": "matching.py compares invoice TOTAL (incl. GST) to PO total (pre-tax), raising a FALSE exception. Compare invoice SUBTOTAL to PO subtotal, then validate GST separately.",
+    "field_scores": [],
+    "latency": [],
+    "ungrounded": [
+      0,
+      0
+    ],
+    "errors": [],
+    "system": "EXCEPTION",
+    "system_fails": [
+      "Invoice total vs PO total"
+    ]
+  },
+  {
+    "id": "TC10",
+    "title": "3-line order: line 2 over-billed, line 1 fine",
+    "truth": "EXCEPTION",
+    "truth_fails": [
+      "Quantity three-way check"
+    ],
+    "limitation": "matching.py only inspects line item #1, so this bad invoice is approved as MATCHED (FALSE APPROVAL - the most dangerous failure). Needs per-line matching.",
+    "field_scores": [],
+    "latency": [],
+    "ungrounded": [
+      0,
+      0
+    ],
+    "errors": [],
+    "system": "MATCHED",
+    "system_fails": []
+  }
+]

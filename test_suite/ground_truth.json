@@ -1,0 +1,693 @@
+{
+  "TC01": {
+    "id": "TC01",
+    "folder": "TC01_perfect_match",
+    "title": "Perfect three-way match (2 lines, GST included)",
+    "scenario": "Everything agrees. Invoice shows only the rupee symbol (no 'INR' text), so extraction must infer the currency.",
+    "severity": "-",
+    "expected_status": "MATCHED",
+    "expected_failed_checks": [],
+    "known_limitation_of_current_rules": null,
+    "ground_truth": {
+      "purchase_order": {
+        "po_number": "PO-2026-1001",
+        "supplier_name": "Sri Lakshmi Packaging Works",
+        "buyer_name": "Greenleaf Foods Pvt Ltd",
+        "document_date": "2026-11-02",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "CORR-BOX-L",
+            "description": "Corrugated box large",
+            "quantity": 500,
+            "unit_price": 42.0,
+            "line_total": 21000.0
+          },
+          {
+            "item_code": "TAPE-48",
+            "description": "BOPP tape 48mm",
+            "quantity": 200,
+            "unit_price": 35.0,
+            "line_total": 7000.0
+          }
+        ],
+        "total_amount": 33040.0
+      },
+      "goods_receipt": {
+        "grn_number": "GRN/26/0101",
+        "po_number": "PO-2026-1001",
+        "supplier_name": "Sri Lakshmi Packaging Works",
+        "receipt_date": "2026-11-09",
+        "line_items": [
+          {
+            "item_code": "CORR-BOX-L",
+            "description": "Corrugated box large",
+            "quantity_received": 500
+          },
+          {
+            "item_code": "TAPE-48",
+            "description": "BOPP tape 48mm",
+            "quantity_received": 200
+          }
+        ]
+      },
+      "invoice": {
+        "invoice_number": "SLP/26-27/0412",
+        "po_number": "PO-2026-1001",
+        "supplier_name": "Sri Lakshmi Packaging Works",
+        "invoice_date": "2026-11-12",
+        "due_date": "2026-12-12",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "CORR-BOX-L",
+            "description": "Corrugated box large",
+            "quantity": 500,
+            "unit_price": 42.0,
+            "line_total": 21000.0
+          },
+          {
+            "item_code": "TAPE-48",
+            "description": "BOPP tape 48mm",
+            "quantity": 200,
+            "unit_price": 35.0,
+            "line_total": 7000.0
+          }
+        ],
+        "subtotal": 28000.0,
+        "tax_amount": 5040.0,
+        "total_amount": 33040.0
+      }
+    }
+  },
+  "TC02": {
+    "id": "TC02",
+    "folder": "TC02_billed_more_than_received",
+    "title": "Invoice quantity exceeds goods received (short delivery)",
+    "scenario": "Ordered 400, only 360 received, vendor invoices all 400. Classic over-billing.",
+    "severity": "High",
+    "expected_status": "EXCEPTION",
+    "expected_failed_checks": [
+      "Quantity three-way check"
+    ],
+    "known_limitation_of_current_rules": null,
+    "ground_truth": {
+      "purchase_order": {
+        "po_number": "PO-2026-1002",
+        "supplier_name": "Bharat Stationery Mart",
+        "buyer_name": "Greenleaf Foods Pvt Ltd",
+        "document_date": "2026-11-03",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "A4-PAPER-75",
+            "description": "A4 copier paper 75gsm (ream)",
+            "quantity": 400,
+            "unit_price": 285.0,
+            "line_total": 114000.0
+          }
+        ],
+        "total_amount": 127680.0
+      },
+      "goods_receipt": {
+        "grn_number": "GRN/26/0102",
+        "po_number": "PO-2026-1002",
+        "supplier_name": "Bharat Stationery Mart",
+        "receipt_date": "2026-11-10",
+        "line_items": [
+          {
+            "item_code": "A4-PAPER-75",
+            "description": "A4 copier paper 75gsm (ream)",
+            "quantity_received": 360
+          }
+        ]
+      },
+      "invoice": {
+        "invoice_number": "BSM/2627/0881",
+        "po_number": "PO-2026-1002",
+        "supplier_name": "Bharat Stationery Mart",
+        "invoice_date": "2026-11-13",
+        "due_date": "2026-12-13",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "A4-PAPER-75",
+            "description": "A4 copier paper 75gsm (ream)",
+            "quantity": 400,
+            "unit_price": 285.0,
+            "line_total": 114000.0
+          }
+        ],
+        "subtotal": 114000.0,
+        "tax_amount": 13680.0,
+        "total_amount": 127680.0
+      }
+    }
+  },
+  "TC03": {
+    "id": "TC03",
+    "folder": "TC03_unit_price_variance",
+    "title": "Invoice unit price higher than PO price",
+    "scenario": "Rate raised from 310 to 335 without an amendment; total also exceeds PO.",
+    "severity": "High",
+    "expected_status": "EXCEPTION",
+    "expected_failed_checks": [
+      "Unit price check",
+      "Invoice total vs PO total"
+    ],
+    "known_limitation_of_current_rules": null,
+    "ground_truth": {
+      "purchase_order": {
+        "po_number": "PO-2026-1003",
+        "supplier_name": "Coastal Cleaning Supplies",
+        "buyer_name": "Greenleaf Foods Pvt Ltd",
+        "document_date": "2026-11-04",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "FLR-CLN-5L",
+            "description": "Floor cleaner 5 litre",
+            "quantity": 120,
+            "unit_price": 310.0,
+            "line_total": 37200.0
+          }
+        ],
+        "total_amount": 43896.0
+      },
+      "goods_receipt": {
+        "grn_number": "GRN/26/0103",
+        "po_number": "PO-2026-1003",
+        "supplier_name": "Coastal Cleaning Supplies",
+        "receipt_date": "2026-11-11",
+        "line_items": [
+          {
+            "item_code": "FLR-CLN-5L",
+            "description": "Floor cleaner 5 litre",
+            "quantity_received": 120
+          }
+        ]
+      },
+      "invoice": {
+        "invoice_number": "CCS/26/0207",
+        "po_number": "PO-2026-1003",
+        "supplier_name": "Coastal Cleaning Supplies",
+        "invoice_date": "2026-11-14",
+        "due_date": "2026-12-14",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "FLR-CLN-5L",
+            "description": "Floor cleaner 5 litre",
+            "quantity": 120,
+            "unit_price": 335.0,
+            "line_total": 40200.0
+          }
+        ],
+        "subtotal": 40200.0,
+        "tax_amount": 7236.0,
+        "total_amount": 47436.0
+      }
+    }
+  },
+  "TC04": {
+    "id": "TC04",
+    "folder": "TC04_wrong_po_reference",
+    "title": "Invoice quotes a different PO number (digit transposition)",
+    "scenario": "Invoice says PO-2026-1040 instead of PO-2026-1004. Everything else agrees.",
+    "severity": "Medium",
+    "expected_status": "EXCEPTION",
+    "expected_failed_checks": [
+      "PO reference consistency"
+    ],
+    "known_limitation_of_current_rules": null,
+    "ground_truth": {
+      "purchase_order": {
+        "po_number": "PO-2026-1004",
+        "supplier_name": "Mysore Electricals",
+        "buyer_name": "Greenleaf Foods Pvt Ltd",
+        "document_date": "2026-11-05",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "LED-12W",
+            "description": "LED bulb 12W cool white",
+            "quantity": 1000,
+            "unit_price": 68.0,
+            "line_total": 68000.0
+          }
+        ],
+        "total_amount": 80240.0
+      },
+      "goods_receipt": {
+        "grn_number": "GRN/26/0104",
+        "po_number": "PO-2026-1004",
+        "supplier_name": "Mysore Electricals",
+        "receipt_date": "2026-11-12",
+        "line_items": [
+          {
+            "item_code": "LED-12W",
+            "description": "LED bulb 12W cool white",
+            "quantity_received": 1000
+          }
+        ]
+      },
+      "invoice": {
+        "invoice_number": "MYE/26/1175",
+        "po_number": "PO-2026-1040",
+        "supplier_name": "Mysore Electricals",
+        "invoice_date": "2026-11-15",
+        "due_date": "2026-12-15",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "LED-12W",
+            "description": "LED bulb 12W cool white",
+            "quantity": 1000,
+            "unit_price": 68.0,
+            "line_total": 68000.0
+          }
+        ],
+        "subtotal": 68000.0,
+        "tax_amount": 12240.0,
+        "total_amount": 80240.0
+      }
+    }
+  },
+  "TC05": {
+    "id": "TC05",
+    "folder": "TC05_supplier_name_variation",
+    "title": "Supplier legal-name variation (Pvt Ltd dropped)",
+    "scenario": "Same vendor, invoice omits 'Pvt Ltd'. A human accepts this; a strict string compare does not.",
+    "severity": "Low (should auto-approve)",
+    "expected_status": "MATCHED",
+    "expected_failed_checks": [],
+    "known_limitation_of_current_rules": "matching.py compares supplier names with exact equality, so it raises a FALSE exception. Needs fuzzy name matching (e.g. strip Pvt/Ltd, similarity >= 0.9).",
+    "ground_truth": {
+      "purchase_order": {
+        "po_number": "PO-2026-1005",
+        "supplier_name": "Sri Balaji Enterprises Pvt Ltd",
+        "buyer_name": "Greenleaf Foods Pvt Ltd",
+        "document_date": "2026-11-06",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "PUMP-SEAL-K",
+            "description": "Pump seal kit",
+            "quantity": 50,
+            "unit_price": 1200.0,
+            "line_total": 60000.0
+          }
+        ],
+        "total_amount": 70800.0
+      },
+      "goods_receipt": {
+        "grn_number": "GRN/26/0105",
+        "po_number": "PO-2026-1005",
+        "supplier_name": "Sri Balaji Enterprises Pvt Ltd",
+        "receipt_date": "2026-11-13",
+        "line_items": [
+          {
+            "item_code": "PUMP-SEAL-K",
+            "description": "Pump seal kit",
+            "quantity_received": 50
+          }
+        ]
+      },
+      "invoice": {
+        "invoice_number": "SBE/26-27/0093",
+        "po_number": "PO-2026-1005",
+        "supplier_name": "Sri Balaji Enterprises",
+        "invoice_date": "2026-11-16",
+        "due_date": "2026-12-16",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "PUMP-SEAL-K",
+            "description": "Pump seal kit",
+            "quantity": 50,
+            "unit_price": 1200.0,
+            "line_total": 60000.0
+          }
+        ],
+        "subtotal": 60000.0,
+        "tax_amount": 10800.0,
+        "total_amount": 70800.0
+      }
+    }
+  },
+  "TC06": {
+    "id": "TC06",
+    "folder": "TC06_currency_mismatch",
+    "title": "PO in INR, invoice in USD",
+    "scenario": "Vendor billed 17.50 USD per roll against a 1,450 INR PO. The total check passes vacuously because 5,250 < 513,300 (it ignores currency).",
+    "severity": "High",
+    "expected_status": "EXCEPTION",
+    "expected_failed_checks": [
+      "Currency consistency",
+      "Unit price check"
+    ],
+    "known_limitation_of_current_rules": "'Invoice total vs PO total' compares numbers across currencies (5,250 USD < 513,300 INR passes). Harmless here because other checks fail, but a gap.",
+    "ground_truth": {
+      "purchase_order": {
+        "po_number": "PO-2026-1006",
+        "supplier_name": "Global Pack Imports Ltd",
+        "buyer_name": "Greenleaf Foods Pvt Ltd",
+        "document_date": "2026-11-07",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "STRETCH-500",
+            "description": "Stretch film roll 500mm",
+            "quantity": 300,
+            "unit_price": 1450.0,
+            "line_total": 435000.0
+          }
+        ],
+        "total_amount": 513300.0
+      },
+      "goods_receipt": {
+        "grn_number": "GRN/26/0106",
+        "po_number": "PO-2026-1006",
+        "supplier_name": "Global Pack Imports Ltd",
+        "receipt_date": "2026-11-14",
+        "line_items": [
+          {
+            "item_code": "STRETCH-500",
+            "description": "Stretch film roll 500mm",
+            "quantity_received": 300
+          }
+        ]
+      },
+      "invoice": {
+        "invoice_number": "GPI-EXP-5521",
+        "po_number": "PO-2026-1006",
+        "supplier_name": "Global Pack Imports Ltd",
+        "invoice_date": "2026-11-17",
+        "due_date": "2026-12-17",
+        "currency": "USD",
+        "line_items": [
+          {
+            "item_code": "STRETCH-500",
+            "description": "Stretch film roll 500mm",
+            "quantity": 300,
+            "unit_price": 17.5,
+            "line_total": 5250.0
+          }
+        ],
+        "subtotal": 5250.0,
+        "tax_amount": null,
+        "total_amount": 5250.0
+      }
+    }
+  },
+  "TC07": {
+    "id": "TC07",
+    "folder": "TC07_item_code_mismatch",
+    "title": "Invoice bills a different SKU (M12 instead of M10)",
+    "scenario": "Quantity and price agree, but the invoice item is a different (usually costlier) SKU.",
+    "severity": "Medium",
+    "expected_status": "EXCEPTION",
+    "expected_failed_checks": [
+      "Item code consistency"
+    ],
+    "known_limitation_of_current_rules": null,
+    "ground_truth": {
+      "purchase_order": {
+        "po_number": "PO-2026-1007",
+        "supplier_name": "Deccan Hardware Traders",
+        "buyer_name": "Greenleaf Foods Pvt Ltd",
+        "document_date": "2026-11-08",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "SS-BOLT-M10",
+            "description": "Stainless steel bolt M10",
+            "quantity": 2000,
+            "unit_price": 14.5,
+            "line_total": 29000.0
+          }
+        ],
+        "total_amount": 34220.0
+      },
+      "goods_receipt": {
+        "grn_number": "GRN/26/0107",
+        "po_number": "PO-2026-1007",
+        "supplier_name": "Deccan Hardware Traders",
+        "receipt_date": "2026-11-15",
+        "line_items": [
+          {
+            "item_code": "SS-BOLT-M10",
+            "description": "Stainless steel bolt M10",
+            "quantity_received": 2000
+          }
+        ]
+      },
+      "invoice": {
+        "invoice_number": "DHT/26/6630",
+        "po_number": "PO-2026-1007",
+        "supplier_name": "Deccan Hardware Traders",
+        "invoice_date": "2026-11-18",
+        "due_date": "2026-12-18",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "SS-BOLT-M12",
+            "description": "Stainless steel bolt M12",
+            "quantity": 2000,
+            "unit_price": 14.5,
+            "line_total": 29000.0
+          }
+        ],
+        "subtotal": 29000.0,
+        "tax_amount": 5220.0,
+        "total_amount": 34220.0
+      }
+    }
+  },
+  "TC08": {
+    "id": "TC08",
+    "folder": "TC08_partial_delivery_valid",
+    "title": "Partial delivery invoiced correctly (30 of 50)",
+    "scenario": "Only 30 of 50 chairs delivered; vendor bills exactly 30. Must NOT be flagged (tests false positives).",
+    "severity": "-",
+    "expected_status": "MATCHED",
+    "expected_failed_checks": [],
+    "known_limitation_of_current_rules": null,
+    "ground_truth": {
+      "purchase_order": {
+        "po_number": "PO-2026-1008",
+        "supplier_name": "Anand Office Furniture",
+        "buyer_name": "Greenleaf Foods Pvt Ltd",
+        "document_date": "2026-11-09",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "CHAIR-ERGO",
+            "description": "Ergonomic office chair",
+            "quantity": 50,
+            "unit_price": 6400.0,
+            "line_total": 320000.0
+          }
+        ],
+        "total_amount": 377600.0
+      },
+      "goods_receipt": {
+        "grn_number": "GRN/26/0108",
+        "po_number": "PO-2026-1008",
+        "supplier_name": "Anand Office Furniture",
+        "receipt_date": "2026-11-16",
+        "line_items": [
+          {
+            "item_code": "CHAIR-ERGO",
+            "description": "Ergonomic office chair",
+            "quantity_received": 30
+          }
+        ]
+      },
+      "invoice": {
+        "invoice_number": "AOF/26-27/0310",
+        "po_number": "PO-2026-1008",
+        "supplier_name": "Anand Office Furniture",
+        "invoice_date": "2026-11-19",
+        "due_date": "2026-12-19",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "CHAIR-ERGO",
+            "description": "Ergonomic office chair",
+            "quantity": 30,
+            "unit_price": 6400.0,
+            "line_total": 192000.0
+          }
+        ],
+        "subtotal": 192000.0,
+        "tax_amount": 34560.0,
+        "total_amount": 226560.0
+      }
+    }
+  },
+  "TC09": {
+    "id": "TC09",
+    "folder": "TC09_gst_on_pretax_po",
+    "title": "PO is pre-tax; invoice adds 18% GST",
+    "scenario": "PO says 'Taxes extra'; invoice correctly adds GST. Every Indian invoice looks like this.",
+    "severity": "Low (should auto-approve)",
+    "expected_status": "MATCHED",
+    "expected_failed_checks": [],
+    "known_limitation_of_current_rules": "matching.py compares invoice TOTAL (incl. GST) to PO total (pre-tax), raising a FALSE exception. Compare invoice SUBTOTAL to PO subtotal, then validate GST separately.",
+    "ground_truth": {
+      "purchase_order": {
+        "po_number": "PO-2026-1009",
+        "supplier_name": "Southern Tech Distributors",
+        "buyer_name": "Greenleaf Foods Pvt Ltd",
+        "document_date": "2026-11-10",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "NET-SW-24P",
+            "description": "24-port network switch",
+            "quantity": 10,
+            "unit_price": 8500.0,
+            "line_total": 85000.0
+          }
+        ],
+        "total_amount": 85000.0
+      },
+      "goods_receipt": {
+        "grn_number": "GRN/26/0109",
+        "po_number": "PO-2026-1009",
+        "supplier_name": "Southern Tech Distributors",
+        "receipt_date": "2026-11-17",
+        "line_items": [
+          {
+            "item_code": "NET-SW-24P",
+            "description": "24-port network switch",
+            "quantity_received": 10
+          }
+        ]
+      },
+      "invoice": {
+        "invoice_number": "STD/26/1448",
+        "po_number": "PO-2026-1009",
+        "supplier_name": "Southern Tech Distributors",
+        "invoice_date": "2026-11-20",
+        "due_date": "2026-12-20",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "NET-SW-24P",
+            "description": "24-port network switch",
+            "quantity": 10,
+            "unit_price": 8500.0,
+            "line_total": 85000.0
+          }
+        ],
+        "subtotal": 85000.0,
+        "tax_amount": 15300.0,
+        "total_amount": 100300.0
+      }
+    }
+  },
+  "TC10": {
+    "id": "TC10",
+    "folder": "TC10_multiline_second_line_overbilled",
+    "title": "3-line order: line 2 over-billed, line 1 fine",
+    "scenario": "Line 2: PO 200, received 150, invoiced 200. Line 1 is perfect, so a first-line-only check misses it.",
+    "severity": "Critical",
+    "expected_status": "EXCEPTION",
+    "expected_failed_checks": [
+      "Quantity three-way check"
+    ],
+    "known_limitation_of_current_rules": "matching.py only inspects line item #1, so this bad invoice is approved as MATCHED (FALSE APPROVAL - the most dangerous failure). Needs per-line matching.",
+    "ground_truth": {
+      "purchase_order": {
+        "po_number": "PO-2026-1010",
+        "supplier_name": "Hosur Auto Components",
+        "buyer_name": "Greenleaf Foods Pvt Ltd",
+        "document_date": "2026-11-11",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "BRK-PAD-F",
+            "description": "Brake pad set front",
+            "quantity": 100,
+            "unit_price": 850.0,
+            "line_total": 85000.0
+          },
+          {
+            "item_code": "OIL-FLT-S",
+            "description": "Oil filter standard",
+            "quantity": 200,
+            "unit_price": 120.0,
+            "line_total": 24000.0
+          },
+          {
+            "item_code": "AIR-FLT-S",
+            "description": "Air filter standard",
+            "quantity": 150,
+            "unit_price": 210.0,
+            "line_total": 31500.0
+          }
+        ],
+        "total_amount": 179840.0
+      },
+      "goods_receipt": {
+        "grn_number": "GRN/26/0110",
+        "po_number": "PO-2026-1010",
+        "supplier_name": "Hosur Auto Components",
+        "receipt_date": "2026-11-18",
+        "line_items": [
+          {
+            "item_code": "BRK-PAD-F",
+            "description": "Brake pad set front",
+            "quantity_received": 100
+          },
+          {
+            "item_code": "OIL-FLT-S",
+            "description": "Oil filter standard",
+            "quantity_received": 150
+          },
+          {
+            "item_code": "AIR-FLT-S",
+            "description": "Air filter standard",
+            "quantity_received": 150
+          }
+        ]
+      },
+      "invoice": {
+        "invoice_number": "HAC/26/0725",
+        "po_number": "PO-2026-1010",
+        "supplier_name": "Hosur Auto Components",
+        "invoice_date": "2026-11-21",
+        "due_date": "2026-12-21",
+        "currency": "INR",
+        "line_items": [
+          {
+            "item_code": "BRK-PAD-F",
+            "description": "Brake pad set front",
+            "quantity": 100,
+            "unit_price": 850.0,
+            "line_total": 85000.0
+          },
+          {
+            "item_code": "OIL-FLT-S",
+            "description": "Oil filter standard",
+            "quantity": 200,
+            "unit_price": 120.0,
+            "line_total": 24000.0
+          },
+          {
+            "item_code": "AIR-FLT-S",
+            "description": "Air filter standard",
+            "quantity": 150,
+            "unit_price": 210.0,
+            "line_total": 31500.0
+          }
+        ],
+        "subtotal": 140500.0,
+        "tax_amount": 39340.0,
+        "total_amount": 179840.0
+      }
+    }
+  }
+}
